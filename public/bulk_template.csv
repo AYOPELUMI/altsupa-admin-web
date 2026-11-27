@@ -1,0 +1,2 @@
+firstName,lastName,email,dateOfBirth,countryCode,number,gender,maritalStatus,onboardingSource,bvn,isClean,creditScore,eligibleAmount,accountNumber,creditLimitExpiresAt,creditLimitReason,creditLimitReference
+Samuel ,Jakes,samueljakes@example.com,3/15/1995,234,8012345678,Male,Single,vrm,12345678901,TRUE,720,500000,1234567890,2026-10-31,Pre-approved existing bank customer,CRM-2026-00123

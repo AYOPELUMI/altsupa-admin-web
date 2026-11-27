@@ -1,0 +1,5 @@
+name,description,permissionStrings
+Admin,Channel Administrator,"create_user;read_user;delete_user"
+Editor,Can edit and manage content,"read_user;update_user"
+Viewer,Read-only access,read_user
+Support,Customer support permissions,"read_user;update_user;read_order"

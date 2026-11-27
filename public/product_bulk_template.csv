@@ -1,0 +1,6 @@
+name,description,price,stock,isFeatured,categoryName,vendorBusinessName,channelName
+Wireless Headphones,Noise-cancelling Bluetooth headphones with 30hr battery,89.99,150,true,Electronics,TechHub Store,altpower
+Smart Watch,Fitness tracker with heart rate monitor and GPS,129.50,80,false,Wearables,TechHub Store,altpower
+Office Chair,Ergonomic mesh office chair with lumbar support,249.99,45,true,Furniture,OfficePro Ltd,altpower
+USB-C Cable,6ft fast charging braided cable,12.99,500,false,Accessories,TechHub Store,altpower
+Coffee Maker,Programmable 12-cup drip coffee machine,69.99,30,true,Appliances,KitchenWorld,altpower

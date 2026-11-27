@@ -1,0 +1,85 @@
+import { API_KEYS } from "@/constant/apis";
+import useAuthStore from "@/store/auth";
+import toast from "react-hot-toast";
+
+
+export const useProfilePicture = () => {
+    const token = useAuthStore((state) => state.user?.accessToken);
+
+    // Helper function to extract file type from filename
+    const extractFileType = (filename: string): string => {
+        if (!filename) return 'unknown';
+
+        // Get the file extension
+        const extension = filename.split('.').pop()?.toLowerCase() || '';
+
+        // Map common image extensions to their MIME types
+        const extensionToType: Record<string, string> = {
+            'jpg': 'image/jpeg',
+            'jpeg': 'image/jpeg',
+            'png': 'image/png',
+            'gif': 'image/gif',
+            'webp': 'image/webp',
+            'svg': 'image/svg+xml',
+            'bmp': 'image/bmp',
+            'ico': 'image/x-icon',
+            'tiff': 'image/tiff',
+            'tif': 'image/tiff',
+        };
+
+        return extensionToType[extension] || `image/${extension}` || 'application/octet-stream';
+    };
+
+    const getProfilePicture = async (fileName: string) => {
+        if (!token || !fileName) {
+            toast.error("login required!")
+            return null
+        };
+
+        try {
+            const name = fileName.startsWith("/") ? fileName : `/{fileName}`;
+            const response = await fetch(
+                `${process.env.NEXT_PUBLIC_API_BASE_URL}/${API_KEYS.PROFILE.PROFILE_PICTURE}${name}`,
+                {
+                    method: "GET",
+                    headers: {
+                        Authorization: "Bearer " + token,
+                    },
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch image');
+            }
+
+            const blob = await response.blob();
+
+
+            let filename = `image-${fileName}`;
+            const contentDisposition = response.headers.get('Content-Disposition');
+            if (contentDisposition) {
+                const filenameMatch = contentDisposition.match(/filename="(.+)"/);
+                if (filenameMatch) {
+                    filename = filenameMatch[1];
+                }
+            }
+
+            // Extract file type from filename
+            const fileType = extractFileType(filename);
+
+            // Create file object with extracted type
+            const file = new File([blob], filename, {
+                type: fileType
+            });
+
+            // Return enhanced file object with additional type information
+            return file;
+
+        } catch (err) {
+            console.error("Error loading image:", err);
+            return null;
+        }
+    };
+
+    return { getProfilePicture };
+};

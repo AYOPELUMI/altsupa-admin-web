@@ -1,0 +1,6 @@
+businessName,userId,type,taxIdentificationNumber,businessRegistrationNumber,address,description
+TechHub Store,1,LLC,12345678901,RC-987654,Lagos Nigeria,"Leading electronics retailer in Nigeria"
+OfficePro Ltd,2,LLC,98765432102,RC-112233,Abuja Nigeria,"Premium office furniture supplier"
+KitchenWorld,3,LLC,55566677788,RC-445566,Port Harcourt Nigeria,"Quality kitchen appliances and utensils"
+FashionHub NG,4,BC,11122233344,BVN-998877,Lagos Nigeria,"Trendy fashion and clothing store"
+AutoParts Pro,5,LLC,77788899900,RC-778899,Abuja Nigeria,"Genuine auto spare parts dealer"

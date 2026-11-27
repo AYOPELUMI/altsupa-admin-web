@@ -1,0 +1,6 @@
+firstName,lastName,email,dateOfBirth,countryCode,number,gender,roleNames
+Sarah,Williams,sarah.w@example.com,2000-01-30,234,8051122334,Female,"[""admin"",""supervisor""]"
+David,Brown,david.brown@example.com,1997-09-12,234,8034455667,Male,"[""marketer""]"
+Aisha,Ahmed,aisha.ahmed@example.com,1996-05-20,234,7019988776,Female,"[""admin"",""supervisor""]"
+Emmanuel,Okoro,emmanuel.o@example.com,1993-12-10,234,8091122334,Male,"[""App user""]"
+Fatima,Yusuf,fatima.yusuf@example.com,1999-08-25,234,8085566778,Female,"[""Altpower Channel Manager""]"
